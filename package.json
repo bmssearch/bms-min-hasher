@@ -1,0 +1,22 @@
+{
+  "name": "bms-min-hasher",
+  "version": "0.0.1",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest"
+  },
+  "devDependencies": {
+    "fast-glob": "^3.3.3",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
+  },
+  "dependencies": {
+    "bms": "^51.0.0",
+    "xxhash-wasm": "^1.1.0"
+  }
+}
