@@ -1,13 +1,29 @@
 {
   "name": "bms-min-hasher",
   "version": "0.0.1",
-  "description": "",
-  "license": "ISC",
+  "description": "Utilities for generating MinHash signatures from BMS/BMSON chart features.",
+  "license": "MIT",
   "author": "",
   "type": "module",
-  "main": "index.js",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "test": "vitest"
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest",
+    "test:ci": "vitest run --exclude src/__integration_test/**",
+    "prepublishOnly": "npm run build && npm run test:ci"
   },
   "devDependencies": {
     "fast-glob": "^3.3.3",
