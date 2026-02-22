@@ -1,5 +1,5 @@
 {
-  "name": "bms-min-hasher",
+  "name": "@bmssearch/bms-min-hasher",
   "version": "0.0.1",
   "description": "Utilities for generating MinHash signatures from BMS/BMSON chart features.",
   "license": "MIT",
