@@ -6,7 +6,7 @@ describe("hashTokens", async () => {
   for (const golden of goldens) {
     it(golden.name, async () => {
       const res = await hashTokens(golden.tokens);
-      expect(res).toEqual(golden.expected);
+      expect(Array.from(res)).toEqual(golden.expected);
     });
   }
 });

@@ -6,4 +6,5 @@ export * from "./min_hasher/hasher.js";
 
 export * from "./token_hasher/token_hasher.js";
 
-export * from "./utils/min_hash.js";
+export * from "./utils/similarity.js";
+export * from "./utils/split_into_bands.js";

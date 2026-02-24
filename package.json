@@ -22,10 +22,11 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "vitest",
-    "test:ci": "vitest run --exclude src/__integration_test/**",
+    "test:ci": "vitest run&&go test ./...",
     "prepublishOnly": "npm run build && npm run test:ci"
   },
   "devDependencies": {
+    "fast-diff": "^1.3.0",
     "fast-glob": "^3.3.3",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3",

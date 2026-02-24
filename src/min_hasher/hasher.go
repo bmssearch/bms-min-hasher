@@ -1,4 +1,4 @@
-package hasher
+package min_hasher
 
 import (
 	_ "embed"
@@ -49,12 +49,10 @@ func (h minHasher) ComputeMinHash(elements []uint32) []uint32 {
 	}
 
 	for _, el := range elements {
-		x := el % h.PRIME // x を [0, PRIME-1] の範囲に折り返す
-
 		for i := 0; i < h.K; i++ {
 			ai := h.A[i]
 			bi := h.B[i]
-			hv := universalHash(ai, x, bi, h.PRIME)
+			hv := universalHash(ai, el, bi, h.PRIME)
 			if hv < sig[i] {
 				sig[i] = hv
 			}

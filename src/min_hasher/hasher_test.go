@@ -1,4 +1,4 @@
-package hasher
+package min_hasher
 
 import (
 	_ "embed"

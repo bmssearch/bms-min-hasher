@@ -5,7 +5,9 @@
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
     "target": "ES2022",
-    "types": ["node"],
+    "types": [
+      "node"
+    ],
     "resolveJsonModule": true,
     "sourceMap": true,
     "declaration": true,
@@ -20,11 +22,13 @@
     "moduleDetection": "force",
     "skipLibCheck": true
   },
-  "include": ["src/**/*.ts"],
+  "include": [
+    "src/**/*.ts"
+  ],
   "exclude": [
     "src/**/*.test.ts",
-    "src/**/__integration_test/**",
     "src/**/testdata/**",
+    "integration_test/**",
     "bench/**",
     "tools/**",
     "node_modules",

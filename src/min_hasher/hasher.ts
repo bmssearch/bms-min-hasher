@@ -1,7 +1,13 @@
-
+import { uint32, type Uint32 } from "../uint32.js";
 import PARAMS from "./params.json" with { type: "json" };
 
-const { PRIME, K, A, B } = PARAMS;
+const { PRIME: np, K: nk, A: na, B: nb } = PARAMS;
+
+const PRIME = uint32(np);
+const K = uint32(nk);
+const A = na.map(a => uint32(a));
+const B = nb.map(b => uint32(b));
+
 
 /**
  * 与えられた要素集合に対して MinHash シグネチャを計算する。
@@ -9,13 +15,11 @@ const { PRIME, K, A, B } = PARAMS;
  * @param elements 要素の配列. 必ず uint32 の整数でなければならない。
  * @returns MinHash シグネチャ
  */
-export function computeMinHash(elements: number[]): number[] {
-  const sig = new Array<number>(K).fill(PRIME);
+export function computeMinHash(elements: Uint32Array): Uint32Array {
+  const sig = new Array<Uint32>(K).fill(PRIME);
 
   for (const el of elements) {
-    assertUint32(el);
-    const x = el % PRIME; // x を [0, PRIME-1] の範囲に折り返す
-
+    const x = uint32(el);
     for (let i = 0; i < K; i++) {
       const ai = A[i]!;
       const bi = B[i]!;
@@ -24,27 +28,18 @@ export function computeMinHash(elements: number[]): number[] {
     }
   }
 
-  return sig;
+  return Uint32Array.from(sig);
 }
 
 /**
  * Carter-Wegman のユニバーサルハッシュ関数。
  * number では a*x が 2^53 を超えて整数精度が失われ得るため、BigInt で計算する。
  */
-export function universalHash(a: number, x: number, b: number, prime: number): number {
+export function universalHash(a: Uint32, x: Uint32, b: Uint32, prime: Uint32): Uint32 {
   const A = BigInt(a);
   const B = BigInt(b);
   const X = BigInt(x);
   const P = BigInt(prime);
-  return Number((A * X + B) % P);
-}
-
-const UINT32_MAX = 0xFFFFFFFF;
-function assertUint32(value: number): asserts value is number {
-  if (!Number.isInteger(value)) {
-    throw new Error(`Value must be an integer, got ${value}`);
-  }
-  if (value < 0 || value > UINT32_MAX) {
-    throw new Error(`Value must be in the range [0, ${UINT32_MAX}], got ${value}`);
-  }
+  const result = (A * X + B) % P;
+  return uint32(Number(result));
 }
